@@ -6,24 +6,25 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
+use Illuminate\Validation\Rules\Password;
 
 class AuthController extends Controller
 {
     // REGISTER
     public function register(Request $request)
     {
-        $data = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users',
-            'password' => [
-                'required',
-                'min:8',
-                'confirmed',
-                // 'regex:/[A-Z]/',
-                // 'regex:/[a-z]/',
-                // 'regex:/[0-9]/'
-            ]
-        ]);
+$data = $request->validate([
+    'name' => 'required|string|max:255',
+    'email' => 'required|email|unique:users',
+    'password' => [
+        'required',
+        'confirmed',
+        Password::min(8)
+            ->mixedCase()
+            ->letters()
+            ->numbers(),
+    ]
+]);
 
         $user = User::create([
             'name' => $data['name'],
@@ -37,11 +38,6 @@ class AuthController extends Controller
         // Create token
         $token = $user->createToken('auth_token')->plainTextToken;
 
-        // return response()->json([
-        //     'message' => 'Registration successful. Please verify your email.',
-        //     'user' => $user,
-        //     'token' => $token
-        // ], 201);
         return response()->json([
     'message' => 'Registration successful. Please verify your email.',
     'token' => $token,
