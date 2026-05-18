@@ -68,7 +68,7 @@ return [
         'http://127.0.0.1:5173',
         'http://192.168.16.104:5173',
          'http://192.168.16.101:5173',
-         'https://applyflow-ai-frontend.vercel.app/',
+         'https://applyflow-ai-frontend.vercel.app',
     ],
 
     'allowed_origins_patterns' => [],
