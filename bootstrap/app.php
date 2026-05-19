@@ -19,6 +19,8 @@ return Application::configure(basePath: dirname(__DIR__))
         \Illuminate\Http\Middleware\HandleCors::class, 
     ]);
 
+         $middleware->trustProxies(at: '*');
+
         $middleware->alias([
             'verified' => \App\Http\Middleware\EnsureEmailIsVerified::class,
             'pro'      => \App\Http\Middleware\ProPlan::class,

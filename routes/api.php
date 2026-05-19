@@ -194,9 +194,18 @@ use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Support\Str;
 
 // ── PUBLIC ──
+
+// Handle preflight OPTIONS requests
+Route::options('{any}', function () {
+    return response()->json([], 200);
+})->where('any', '.*');
+
+
 Route::get('/health', function () {
     return response()->json(['status' => 'ok']);
 });
+
+
 
 Route::get('/test-mail', function () {
     try {
