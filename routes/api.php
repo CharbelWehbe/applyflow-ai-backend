@@ -210,11 +210,21 @@ Route::get('/health', function () {
 Route::get('/test-mail', function () {
     try {
         \Illuminate\Support\Facades\Mail::raw('Test email from ApplyFlow AI', function ($message) {
-            $message->to('wehbecharbel45@gmail.com')->subject('Test Email');
+            $message->to('wehbecharbel45@gmail.com')
+                    ->subject('Test Email from Brevo');
         });
-        return response()->json(['status' => 'Mail sent successfully']);
+        return response()->json([
+            'status' => 'Mail sent successfully',
+            'mailer' => config('mail.default'),
+            'host'   => config('mail.mailers.smtp.host'),
+            'from'   => config('mail.from.address'),
+        ]);
     } catch (\Exception $e) {
-        return response()->json(['error' => $e->getMessage()], 500);
+        return response()->json([
+            'error'  => $e->getMessage(),
+            'mailer' => config('mail.default'),
+            'host'   => config('mail.mailers.smtp.host'),
+        ], 500);
     }
 });
 
