@@ -210,8 +210,8 @@ Route::get('/health', function () {
 Route::get('/test-mail', function () {
     try {
         \Illuminate\Support\Facades\Mail::raw('Test email from ApplyFlow AI', function ($message) {
-            $message->to('wehbecharbel45@gmail.com')
-                    ->subject('Test Email from Brevo');
+            $message->to('cwehbe011@gmail.com')
+                    ->subject('Test Email from resend');
         });
         return response()->json([
             'status' => 'Mail sent successfully',
