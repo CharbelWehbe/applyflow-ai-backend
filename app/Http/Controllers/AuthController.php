@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
 use Illuminate\Validation\Rules\Password;
+use Illuminate\Support\Facades\Log;
 
 class AuthController extends Controller
 {
@@ -26,22 +27,26 @@ $data = $request->validate([
     ]
 ]);
 
-        $user = User::create([
-            'name' => $data['name'],
-            'email' => $data['email'],
-            'password' => Hash::make($data['password']),
-        ]);
+// In AuthController.php register method
+$user = User::create([
+    'name'     => $data['name'],
+    'email'    => $data['email'],
+    'password' => Hash::make($data['password']),
+]);
 
-        // Send verification email
-        $user->sendEmailVerificationNotification();
+// ✅ Don't let mail failure break registration
+try {
+    $user->sendEmailVerificationNotification();
+} catch (\Exception $e) {
+    Log::error('Verification email failed: ' . $e->getMessage());
+}
 
-        // Create token
-        $token = $user->createToken('auth_token')->plainTextToken;
+$token = $user->createToken('auth_token')->plainTextToken;
 
-        return response()->json([
+return response()->json([
     'message' => 'Registration successful. Please verify your email.',
-    'token' => $token,
-    'user' => $user
+    'token'   => $token,
+    'user'    => $user
 ], 201);
     }
 
