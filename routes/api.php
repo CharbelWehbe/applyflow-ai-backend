@@ -16,6 +16,11 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Support\Str;
 
+
+Route::get('/health', function () {
+    return response()->json(['status' => 'ok']);
+});
+
 // Forgot password — send reset link
 Route::post('/forgot-password', function (Request $request) {
     $request->validate(['email' => 'required|email']);
