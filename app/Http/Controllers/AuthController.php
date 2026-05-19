@@ -12,43 +12,82 @@ use Illuminate\Support\Facades\Log;
 class AuthController extends Controller
 {
     // REGISTER
-    public function register(Request $request)
-    {
-$data = $request->validate([
-    'name' => 'required|string|max:255',
-    'email' => 'required|email|unique:users',
-    'password' => [
-        'required',
-        'confirmed',
-        Password::min(8)
-            ->mixedCase()
-            ->letters()
-            ->numbers(),
-    ]
-]);
+//     public function register(Request $request)
+//     {
+// $data = $request->validate([
+//     'name' => 'required|string|max:255',
+//     'email' => 'required|email|unique:users',
+//     'password' => [
+//         'required',
+//         'confirmed',
+//         Password::min(8)
+//             ->mixedCase()
+//             ->letters()
+//             ->numbers(),
+//     ]
+// ]);
 
-// In AuthController.php register method
-$user = User::create([
-    'name'     => $data['name'],
-    'email'    => $data['email'],
-    'password' => Hash::make($data['password']),
-]);
+// // In AuthController.php register method
+// $user = User::create([
+//     'name'     => $data['name'],
+//     'email'    => $data['email'],
+//     'password' => Hash::make($data['password']),
+// ]);
 
-// ✅ Don't let mail failure break registration
-try {
-    $user->sendEmailVerificationNotification();
-} catch (\Exception $e) {
-    Log::error('Verification email failed: ' . $e->getMessage());
-}
+// // ✅ Don't let mail failure break registration
+// try {
+//     $user->sendEmailVerificationNotification();
+// } catch (\Exception $e) {
+//     Log::error('Verification email failed: ' . $e->getMessage());
+// }
 
-$token = $user->createToken('auth_token')->plainTextToken;
+// $token = $user->createToken('auth_token')->plainTextToken;
 
-return response()->json([
-    'message' => 'Registration successful. Please verify your email.',
-    'token'   => $token,
-    'user'    => $user
-], 201);
+// return response()->json([
+//     'message' => 'Registration successful. Please verify your email.',
+//     'token'   => $token,
+//     'user'    => $user
+// ], 201);
+//     }
+
+
+public function register(Request $request)
+{
+    $data = $request->validate([
+        'name'                  => 'required|string|max:255',
+        'email'                 => 'required|email|unique:users',
+        'password'              => [
+            'required',
+            'min:8',
+            'confirmed',
+        ]
+    ]);
+
+    $user = User::create([
+        'name'     => $data['name'],
+        'email'    => $data['email'],
+        'password' => Hash::make($data['password']),
+    ]);
+
+    // ✅ Log before sending
+    Log::info('Attempting to send verification email to: ' . $user->email);
+
+    try {
+        $user->sendEmailVerificationNotification();
+        Log::info('Verification email sent successfully to: ' . $user->email);
+    } catch (\Exception $e) {
+        Log::error('Verification email FAILED: ' . $e->getMessage());
+        Log::error($e->getTraceAsString());
     }
+
+    $token = $user->createToken('auth_token')->plainTextToken;
+
+    return response()->json([
+        'message' => 'Registration successful. Please verify your email.',
+        'token'   => $token,
+        'user'    => $user
+    ], 201);
+}
 
     // LOGIN
     public function login(Request $request)
