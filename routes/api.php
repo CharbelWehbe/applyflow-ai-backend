@@ -21,6 +21,19 @@ Route::get('/health', function () {
     return response()->json(['status' => 'ok']);
 });
 
+
+Route::get('/test-mail', function () {
+    try {
+        \Illuminate\Support\Facades\Mail::raw('Test email from ApplyFlow AI', function ($message) {
+            $message->to('wehbecharbel45@gmail.com')
+                    ->subject('Test Email');
+        });
+        return response()->json(['status' => 'Mail sent successfully']);
+    } catch (\Exception $e) {
+        return response()->json(['error' => $e->getMessage()], 500);
+    }
+});
+
 // Forgot password — send reset link
 Route::post('/forgot-password', function (Request $request) {
     $request->validate(['email' => 'required|email']);
