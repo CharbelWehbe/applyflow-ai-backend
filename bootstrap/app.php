@@ -15,6 +15,10 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
 
 
+            $middleware->api(prepend: [
+        \Illuminate\Http\Middleware\HandleCors::class, 
+    ]);
+
         $middleware->alias([
             'verified' => \App\Http\Middleware\EnsureEmailIsVerified::class,
             'pro'      => \App\Http\Middleware\ProPlan::class,
