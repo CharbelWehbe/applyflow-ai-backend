@@ -47,6 +47,7 @@ return [
         'http://192.168.16.104:5173',
          'http://192.168.16.108:5173',
          'https://applyflow-ai-frontend-jl0wwcxft-charbelwehbes-projects.vercel.app',
+         'https://applyflow-ai-frontend.vercel.app',
     ],
 
     'allowed_origins_patterns' => [],
@@ -57,5 +58,5 @@ return [
 
     'max_age' => 0,
 
-    'supports_credentials' => false,
+    'supports_credentials' => true,
 ];
