@@ -45,9 +45,11 @@ return [
         'http://localhost:5173',
         'http://127.0.0.1:5173',
         'http://192.168.16.104:5173',
-         'http://192.168.16.108:5173',
-         'https://applyflow-ai-frontend-jl0wwcxft-charbelwehbes-projects.vercel.app',
-         'https://applyflow-ai-frontend.vercel.app',
+        'http://192.168.16.108:5173',
+        'https://applyflow-ai-frontend.vercel.app',
+        'https://applyflowai.tech',
+        'https://www.applyflowai.tech',
+
     ],
 
     'allowed_origins_patterns' => [],
