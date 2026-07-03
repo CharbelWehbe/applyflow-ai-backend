@@ -33,12 +33,6 @@ class ProfileController extends Controller
     {
         $user = $request->user();
 
-        // if (!$user) {
-        //     return response()->json([
-        //         'error' => true,
-        //         'message' => 'Unauthorized'
-        //     ], 401);
-        // }
 
         $data = $request->validate([
             'title' => 'nullable|string',
@@ -52,9 +46,6 @@ class ProfileController extends Controller
         // Force default values for non-nullable columns
 $data['years_experience'] = $data['years_experience'] ?? 0;
 
-// if (isset($data['portfolio_links']) && is_array($data['portfolio_links'])) {
-//     $data['portfolio_links'] = json_encode($data['portfolio_links']);
-// }
 
 $profile = Profile::updateOrCreate(
     ['user_id' => $user->id],

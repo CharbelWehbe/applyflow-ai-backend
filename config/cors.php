@@ -15,29 +15,11 @@
 //     |
 //     */
 
-//     'paths' => ['*'],
-
-//     'allowed_methods' => ['*'],
-
-//     'allowed_origins' => [env('FRONTEND_URL', 'http://localhost:5173')],
-
-//     'allowed_origins_patterns' => [],
-
-//     'allowed_headers' => ['*'],
-
-//     'exposed_headers' => [],
-
-//     'max_age' => 0,
-
-//     'supports_credentials' => true,
-
-// ];
-
 
 return [
 
 
-        'paths' => ['api/*', 'sanctum/csrf-cookie'],
+    'paths' => ['api/*', 'sanctum/csrf-cookie'],
 
     'allowed_methods' => ['*'],
 
@@ -45,8 +27,8 @@ return [
         'http://localhost:5173',
         'http://127.0.0.1:5173',
         'http://192.168.16.104:5173',
-        'http://192.168.16.108:5173',
-        'https://applyflow-ai-frontend.vercel.app',
+        'http://192.168.16.106:5173',
+        // 'https://applyflow-ai-frontend.vercel.app',
         'https://applyflowai.tech',
         'https://www.applyflowai.tech',
 
